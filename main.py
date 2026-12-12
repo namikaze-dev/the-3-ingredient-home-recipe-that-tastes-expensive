@@ -18,6 +18,14 @@ ENTRY = (
 
 MIN_CHARS = 1
 MAX_CHARS = 160
+PANTRY_TRIO = ("gnocchi", "butter", "sage")
+BROWN_BUTTER_MINUTES = 3
+
+
+def trio_is_named(text):
+    """Return True when every pantry item shows up in the recipe line."""
+    lowered = text.lower()
+    return all(item in lowered for item in PANTRY_TRIO)
 
 
 def write_entry():
@@ -28,6 +36,10 @@ def write_entry():
         )
     if not ENTRY.strip():
         raise ValueError("entry is only whitespace")
+    if not trio_is_named(ENTRY):
+        raise ValueError("recipe line must name gnocchi, butter and sage")
+    if f"{BROWN_BUTTER_MINUTES} minutes" not in ENTRY:
+        raise ValueError("recipe line must keep the timed no-stir trick")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
